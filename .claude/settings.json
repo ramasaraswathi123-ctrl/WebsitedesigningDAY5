@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\" | grep -i puppet 2>/dev/null || echo \"no puppeteer found in Temp\")",
+      "Read(//c/Users/Lenovo/AppData/Local/Temp/**)",
+      "Read(//c/Users/Lenovo/.cache/**)",
+      "Bash(npm list *)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "WebFetch(domain:sincerely-yours.com)",
+      "PowerShell(Start-Process node -ArgumentList \"serve.mjs\" -PassThru)",
+      "PowerShell(node screenshot.mjs http://localhost:3000)",
+      "PowerShell(node screenshot.mjs \"http://localhost:3000\" --fullpage 2>&1)",
+      "Bash(node screenshot.mjs http://localhost:3000)"
+    ]
+  }
+}

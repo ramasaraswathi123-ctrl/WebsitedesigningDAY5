@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sincerely Yours — Brand Kit</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E5E5E5;
+    }
+
+    /* Theme badge */
+    .theme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F5F5F5;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .theme-badge .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #F5A623;
+    }
+
+    /* Images grid */
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .image-card {
+      border: 1px solid #E5E5E5;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .image-card-label {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #555;
+      border-bottom: 1px solid #E5E5E5;
+    }
+    .image-card-preview {
+      background: #F9F9F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 160px;
+      padding: 16px;
+    }
+    .image-card-preview img {
+      max-width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+    }
+    .image-card-preview .invalid {
+      font-size: 13px;
+      color: #999;
+    }
+
+    /* Buttons */
+    .buttons-card {
+      border: 1px solid #E5E5E5;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .buttons-label {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+    .btn-primary {
+      background: #FFFCB6;
+      color: #000000;
+      border: 2px solid #FFFCB6;
+      border-radius: 16px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 12px;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #000000;
+      border: 2px solid #000000;
+      border-radius: 16px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Three-column layout for Colors / Fonts / Typography */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .col-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Colors */
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .color-row .label {
+      color: #777;
+      width: 90px;
+    }
+    .color-row .hex {
+      font-weight: 500;
+      width: 80px;
+    }
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #E0E0E0;
+      flex-shrink: 0;
+    }
+
+    /* Fonts */
+    .font-row {
+      margin-bottom: 12px;
+    }
+    .font-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .font-role {
+      font-size: 12px;
+      color: #999;
+      margin-left: 6px;
+    }
+
+    /* Typography */
+    .type-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .type-row .type-label {
+      color: #999;
+      width: 70px;
+    }
+    .type-row .type-value {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      background: #F3F3F3;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Two-column: Spacing + Personality */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .spacing-label {
+      color: #777;
+    }
+    .spacing-value {
+      font-weight: 600;
+      color: #D4730A;
+    }
+
+    .personality-row {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .personality-row .p-label {
+      color: #777;
+      margin-right: 6px;
+    }
+    .personality-row .p-value {
+      font-weight: 600;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid #E5E5E5;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Brand Kit</h1>
+  <div class="brand-name">Sincerely Yours</div>
+
+  <!-- Theme -->
+  <div class="section">
+    <div class="section-title">Theme</div>
+    <div class="theme-badge">
+      <span class="dot"></span>
+      Light
+    </div>
+  </div>
+
+  <!-- Images -->
+  <div class="section">
+    <div class="section-title">Images</div>
+    <div class="images-grid">
+      <div class="image-card">
+        <div class="image-card-label">Logo</div>
+        <div class="image-card-preview">
+          <img src="https://sincerely-yours.com/cdn/shop/files/Logo_yellow.png?v=1754574821&width=600" alt="SINCERELY YOURS logo" />
+        </div>
+      </div>
+      <div class="image-card">
+        <div class="image-card-label">Favicon</div>
+        <div class="image-card-preview">
+          <img src="https://sincerely-yours.com/cdn/shop/files/SincerelyYours_LogoMark_Final_Popcorn.png?crop=center&height=32&v=1760629523&width=32" alt="Favicon" style="width:64px;height:64px;" />
+        </div>
+      </div>
+      <div class="image-card">
+        <div class="image-card-label">OG Image</div>
+        <div class="image-card-preview">
+          <img src="http://sincerely-yours.com/cdn/shop/files/SincerelyYours_Wordmark_Primary_Final_Black_4.png?v=1759353891" alt="OG Image" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+          <span class="invalid" style="display:none">Invalid or insecure URL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Components / Buttons -->
+  <div class="section">
+    <div class="section-title">Components</div>
+    <div class="buttons-card">
+      <div class="buttons-label">Buttons</div>
+      <button class="btn-primary">Primary</button>
+      <button class="btn-secondary">Secondary</button>
+    </div>
+  </div>
+
+  <!-- Colors / Fonts / Typography -->
+  <div class="section">
+    <div class="three-col">
+
+      <!-- Colors -->
+      <div>
+        <div class="col-title">Colors</div>
+        <div class="color-row"><span class="label">Primary:</span><span class="hex">#FFFCB6</span><div class="color-swatch" style="background:#FFFCB6"></div></div>
+        <div class="color-row"><span class="label">Secondary:</span><span class="hex">#333224</span><div class="color-swatch" style="background:#333224"></div></div>
+        <div class="color-row"><span class="label">Accent:</span><span class="hex">#FFFCB6</span><div class="color-swatch" style="background:#FFFCB6"></div></div>
+        <div class="color-row"><span class="label">Background:</span><span class="hex">#FFFFFF</span><div class="color-swatch" style="background:#FFFFFF"></div></div>
+        <div class="color-row"><span class="label">Text Primary:</span><span class="hex">#000000</span><div class="color-swatch" style="background:#000000"></div></div>
+        <div class="color-row"><span class="label">Link:</span><span class="hex">#0000EE</span><div class="color-swatch" style="background:#0000EE"></div></div>
+      </div>
+
+      <!-- Fonts -->
+      <div>
+        <div class="col-title">Fonts</div>
+        <div class="font-row">
+          <span class="font-name">Helvetica Neue</span><span class="font-role">(body)</span>
+        </div>
+        <div class="font-row">
+          <span class="font-name">PP Object Sans</span><span class="font-role">(heading)</span>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div>
+        <div class="col-title">Typography</div>
+        <div class="type-row"><span class="type-label">primary:</span><span class="type-value">Helvetica Neue</span></div>
+        <div class="type-row"><span class="type-label">heading:</span><span class="type-value">PP Object Sans</span></div>
+        <hr class="divider" />
+        <div class="type-row"><span class="type-label">h1:</span><span class="type-value">32px</span></div>
+        <div class="type-row"><span class="type-label">h2:</span><span class="type-value">28px</span></div>
+        <div class="type-row"><span class="type-label">body:</span><span class="type-value">14px</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Spacing + Personality -->
+  <div class="section">
+    <div class="two-col">
+
+      <div>
+        <div class="col-title">Spacing</div>
+        <div class="spacing-row">
+          <span class="spacing-label">Base Unit:</span>
+          <span class="spacing-value">4</span>
+          &nbsp;&nbsp;&nbsp;
+          <span class="spacing-label">Border Radius:</span>
+          <span class="spacing-value">8px</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="col-title">Personality</div>
+        <div class="personality-row"><span class="p-label">Tone:</span><span class="p-value">Modern</span></div>
+        <div class="personality-row"><span class="p-label">Energy:</span><span class="p-value">Medium</span></div>
+        <div class="personality-row"><span class="p-label">Audience:</span><span class="p-value">young adults interested in skincare</span></div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

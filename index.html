@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sincerely Yours — Skincare Essentials</title>
+  <link rel="icon" href="https://sincerely-yours.com/cdn/shop/files/SincerelyYours_LogoMark_Final_Popcorn.png?crop=center&height=32&v=1760629523&width=32" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            butter: '#FFFCB6',
+            night:  '#333224',
+            paper:  '#FAFAF5',
+          },
+          fontFamily: {
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            dm:      ['DM Sans', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #000;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Announcement ── */
+    .announce {
+      background: #333224;
+      color: #FFFCB6;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 10px 16px;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 44px;
+      height: 66px;
+    }
+    .nav-left  { display: flex; gap: 28px; }
+    .nav-right { display: flex; gap: 28px; align-items: center; justify-content: flex-end; }
+    .nav-link {
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: #000;
+      font-weight: 400;
+      opacity: 0.65;
+    }
+    .nav-link:hover { opacity: 1; }
+    .nav-logo img { height: 26px; width: auto; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      height: calc(100vh - 104px);
+      overflow: hidden;
+    }
+    .hero-bg {
+      flex: 1;
+      margin-left: -8%;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+      background: #e8e4d4;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      object-position: center;
+      padding: 24px;
+      background: #FAFAF5;
+    }
+    .hero-panel {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 54%;
+      background: #FFFCB6;
+      clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 72px 120px 80px 52px;
+    }
+    .hero-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #333224;
+      margin-bottom: 22px;
+      opacity: 0.8;
+    }
+    .hero-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 4.6vw, 5.4rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: #000;
+    }
+    .hero-sub {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #333224;
+      max-width: 310px;
+      margin-top: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Buttons ── */
+    .btn-dark {
+      display: inline-block;
+      background: #333224;
+      color: #FFFCB6;
+      border: none;
+      border-radius: 100px;
+      padding: 14px 32px;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-dark:hover { background: #1e1d14; }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #000;
+      border: 1.5px solid rgba(0,0,0,0.4);
+      border-radius: 100px;
+      padding: 13px 28px;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-outline:hover { background: #000; color: #fff; border-color: #000; }
+
+    /* ── Marquee ── */
+    .marquee-wrap {
+      background: #333224;
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #FFFCB6;
+      padding: 0 28px;
+    }
+    .marquee-sep { color: rgba(255,252,182,0.3); font-size: 10px; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── Section helpers ── */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 44px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: #000;
+    }
+    .section-link {
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #000;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2px;
+    }
+
+    /* ── Products ── */
+    .products { padding: 100px 52px; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card { cursor: pointer; }
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #F5F3EC;
+      aspect-ratio: 3/4;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-add-btn {
+      position: absolute;
+      bottom: 12px; left: 12px; right: 12px;
+      background: #333224;
+      color: #FFFCB6;
+      border: none;
+      border-radius: 100px;
+      padding: 11px;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .product-card:hover .product-add-btn { opacity: 1; transform: translateY(0); }
+    .product-info { padding: 14px 2px 0; }
+    .product-type {
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #000;
+      letter-spacing: -0.01em;
+    }
+    .product-desc { font-size: 12px; color: #777; margin-top: 3px; line-height: 1.5; }
+    .product-stars { display: flex; align-items: center; gap: 5px; margin-top: 7px; }
+    .stars { color: #F5A623; font-size: 12px; letter-spacing: -1px; }
+    .review-count { font-size: 11px; color: #aaa; }
+    .product-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #000;
+      margin-top: 7px;
+    }
+
+    /* ── Bundles ── */
+    .bundles { background: #FFFCB6; padding: 100px 52px; }
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 44px;
+    }
+    .bundle-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .bundle-img-wrap { aspect-ratio: 1; overflow: hidden; background: #FAFAF5; }
+    .bundle-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .bundle-card:hover .bundle-img-wrap img { transform: scale(1.05); }
+    .bundle-info { padding: 20px 22px 26px; }
+    .bundle-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #999; margin-bottom: 6px; }
+    .bundle-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #000;
+    }
+    .bundle-desc { font-size: 13px; color: #666; margin-top: 6px; line-height: 1.55; }
+    .bundle-price {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .price-now {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+    }
+    .price-was { font-size: 13px; color: #bbb; text-decoration: line-through; }
+    .save-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: #333224;
+      color: #FFFCB6;
+      border-radius: 100px;
+      padding: 3px 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Why Us ── */
+    .why-us { padding: 100px 52px; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 44px;
+      margin-top: 56px;
+    }
+    .why-icon {
+      width: 52px; height: 52px;
+      background: #FFFCB6;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+    .why-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #000;
+      margin-bottom: 10px;
+    }
+    .why-text { font-size: 13px; line-height: 1.75; color: #666; }
+
+    /* ── Ingredients ── */
+    .ingredients {
+      background: #333224;
+      padding: 100px 52px;
+    }
+    .ingredients-inner { max-width: 680px; }
+    .ingredients-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1.0;
+      color: #FFFCB6;
+      margin-bottom: 28px;
+    }
+    .ingredients-text {
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: rgba(255,252,182,0.65);
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+    .never-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .never-tag {
+      background: rgba(255,252,182,0.1);
+      border: 1px solid rgba(255,252,182,0.22);
+      color: #FFFCB6;
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Reviews ── */
+    .reviews { background: #FAFAF5; padding: 100px 52px; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 44px;
+    }
+    .review-card { background: #fff; border-radius: 18px; padding: 30px; }
+    .review-stars { color: #F5A623; font-size: 15px; letter-spacing: -1px; margin-bottom: 16px; }
+    .review-text { font-size: 14px; line-height: 1.75; color: #222; margin-bottom: 20px; }
+    .review-author { font-size: 12px; font-weight: 600; color: #000; letter-spacing: 0.04em; }
+    .review-product { font-size: 11px; color: #aaa; margin-top: 3px; }
+
+    /* ── Story ── */
+    .story {
+      padding: 100px 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 22px;
+    }
+    .story-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 3.4vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 1.06;
+      color: #000;
+      margin-bottom: 28px;
+    }
+    .story-body { font-size: 14px; line-height: 1.82; color: #555; margin-bottom: 16px; }
+    .story-img {
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: #F5F3EC;
+    }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Newsletter ── */
+    .newsletter { background: #FFFCB6; padding: 88px 52px; text-align: center; }
+    .newsletter-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3.2vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      color: #000;
+      margin-bottom: 12px;
+    }
+    .newsletter-sub { font-size: 14px; color: #666; max-width: 380px; margin: 0 auto 34px; line-height: 1.6; }
+    .newsletter-form { display: flex; justify-content: center; gap: 12px; max-width: 420px; margin: 0 auto; }
+    .newsletter-input {
+      flex: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 14px 22px;
+      border: 1.5px solid rgba(0,0,0,0.35);
+      border-radius: 100px;
+      background: transparent;
+      outline: none;
+      color: #000;
+    }
+    .newsletter-input::placeholder { color: #999; }
+    .newsletter-input:focus { border-color: #333224; }
+
+    /* ── Footer ── */
+    footer { background: #333224; padding: 72px 52px 36px; }
+    .footer-wm {
+      text-align: center;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,252,182,0.12);
+      margin-bottom: 60px;
+    }
+    .footer-wm img { height: 64px; width: auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 52px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(255,252,182,0.12);
+    }
+    .footer-brand p { font-size: 13px; line-height: 1.72; color: rgba(255,252,182,0.5); max-width: 220px; margin-top: 14px; }
+    .footer-brand img { height: 24px; }
+    .footer-socials { display: flex; gap: 18px; margin-top: 22px; }
+    .footer-col-title {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFFCB6;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .footer-link {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,252,182,0.55);
+      text-decoration: none;
+      margin-bottom: 11px;
+    }
+    .footer-link:hover { color: #FFFCB6; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 10.5px;
+      color: rgba(255,252,182,0.28);
+      letter-spacing: 0.04em;
+    }
+    .footer-bottom a { color: rgba(255,252,182,0.28); text-decoration: none; margin-left: 18px; }
+    .footer-bottom a:hover { color: rgba(255,252,182,0.6); }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .bundle-grid  { grid-template-columns: repeat(2, 1fr); }
+      .why-grid     { grid-template-columns: repeat(2, 1fr); }
+      .story        { grid-template-columns: 1fr; gap: 36px; }
+      .story-img    { order: -1; aspect-ratio: 16/9; }
+      .footer-top   { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .hero-panel   { width: 100%; clip-path: none; padding: 52px 28px 60px; min-height: 70vh; }
+      .hero-bg      { display: none; }
+      .nav          { padding: 0 20px; }
+      .nav-left .nav-link:nth-child(3),
+      .nav-right .nav-link:first-child { display: none; }
+      .products, .bundles, .why-us, .ingredients, .reviews, .newsletter { padding: 64px 24px; }
+      .story        { padding: 64px 24px; }
+      .bundle-grid  { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      footer        { padding: 52px 24px 28px; }
+      .footer-top   { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ Announcement ══ -->
+<div class="announce">Free shipping on orders $50+ &nbsp;·&nbsp; 1% of every purchase supports Girls Inc.</div>
+
+<!-- ══ Nav ══ -->
+<nav class="nav">
+  <div class="nav-left">
+    <a href="#" class="nav-link">Shop</a>
+    <a href="#" class="nav-link">Sets</a>
+    <a href="#" class="nav-link">About</a>
+  </div>
+  <div class="nav-logo">
+    <img src="https://sincerely-yours.com/cdn/shop/files/SincerelyYours_Wordmark_Primary_Final_Black_4.png?v=1759353891" alt="Sincerely Yours" />
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-link">Journal</a>
+    <a href="#" class="nav-link">Cart (0)</a>
+  </div>
+</nav>
+
+<!-- ══ Hero ══ -->
+<section class="hero">
+  <div class="hero-panel">
+    <div class="hero-eyebrow">Derm-developed for developing skin</div>
+    <h1 class="hero-headline">Skincare<br>essentials<br>for the next<br>generation.</h1>
+    <p class="hero-sub">Barrier-friendly formulas that are gentle, effective, and actually fun to use — co-founded by Salish Matter.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-dark">Shop Now</a>
+      <a href="#" class="btn-outline">Take the Quiz</a>
+    </div>
+  </div>
+  <div class="hero-bg">
+    <img src="https://sincerely-yours.com/cdn/shop/files/kindly-clean-hydrating-cleanser.jpg" alt="Kindly Clean" onerror="this.style.background='#FFFCB6'" />
+    <img src="https://sincerely-yours.com/cdn/shop/files/hit-refresh-serum-mist.jpg" alt="Hit Refresh" onerror="this.style.background='#FFFCB6'" />
+    <img src="https://sincerely-yours.com/cdn/shop/files/so-soft-moisturizer.jpg?v=1760110799&width=800" alt="So Soft" onerror="this.style.background='#FFFCB6'" />
+    <img src="https://sincerely-yours.com/cdn/shop/files/sunny-side-up-spf.jpg?v=1760110998&width=800" alt="Sunny Side Up" onerror="this.style.background='#FFFCB6'" />
+  </div>
+</section>
+
+<!-- ══ Marquee ══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Derm-Developed</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Barrier-Friendly</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">No Parabens</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Sensitive Skin Safe</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">No SLS / SLES</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">1% for Girls Inc.</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Non-Comedogenic</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">No Retinols</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Derm-Developed</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Barrier-Friendly</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">No Parabens</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Sensitive Skin Safe</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">No SLS / SLES</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">1% for Girls Inc.</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">Non-Comedogenic</span><span class="marquee-sep">•</span>
+    <span class="marquee-item">No Retinols</span><span class="marquee-sep">•</span>
+  </div>
+</div>
+
+<!-- ══ Products ══ -->
+<section class="products">
+  <div class="section-header">
+    <h2 class="section-title">The Essentials</h2>
+    <a href="#" class="section-link">Shop all →</a>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/kindly-clean-hydrating-cleanser.jpg"
+             alt="Kindly Clean"
+             onerror="this.style.display='none';this.parentElement.style.background='#FFFCB6'" />
+        <button class="product-add-btn">Add to Cart</button>
+      </div>
+      <div class="product-info">
+        <div class="product-type">Cleanser</div>
+        <div class="product-name">Kindly Clean</div>
+        <div class="product-desc">Hydrating cleanser</div>
+        <div class="product-stars">
+          <span class="stars">★★★★★</span>
+          <span class="review-count">4.8 (342)</span>
+        </div>
+        <div class="product-price">$22</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/hit-refresh-serum-mist.jpg"
+             alt="Hit Refresh"
+             onerror="this.style.display='none';this.parentElement.style.background='#FFFCB6'" />
+        <button class="product-add-btn">Add to Cart</button>
+      </div>
+      <div class="product-info">
+        <div class="product-type">Serum Mist</div>
+        <div class="product-name">Hit Refresh</div>
+        <div class="product-desc">Soothing serum mist</div>
+        <div class="product-stars">
+          <span class="stars">★★★★★</span>
+          <span class="review-count">4.7 (218)</span>
+        </div>
+        <div class="product-price">$24</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/so-soft-moisturizer.jpg"
+             alt="So Soft"
+             onerror="this.style.display='none';this.parentElement.style.background='#FFFCB6'" />
+        <button class="product-add-btn">Add to Cart</button>
+      </div>
+      <div class="product-info">
+        <div class="product-type">Moisturizer</div>
+        <div class="product-name">So Soft</div>
+        <div class="product-desc">Daily moisturizer</div>
+        <div class="product-stars">
+          <span class="stars">★★★★★</span>
+          <span class="review-count">4.9 (491)</span>
+        </div>
+        <div class="product-price">$26</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/sunny-side-up-spf.jpg"
+             alt="Sunny Side Up"
+             onerror="this.style.display='none';this.parentElement.style.background='#FFFCB6'" />
+        <button class="product-add-btn">Add to Cart</button>
+      </div>
+      <div class="product-info">
+        <div class="product-type">Sunscreen</div>
+        <div class="product-name">Sunny Side Up</div>
+        <div class="product-desc">Mineral sunscreen SPF 30</div>
+        <div class="product-stars">
+          <span class="stars">★★★★★</span>
+          <span class="review-count">4.6 (187)</span>
+        </div>
+        <div class="product-price">$28</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Bundles ══ -->
+<section class="bundles">
+  <div class="section-header">
+    <h2 class="section-title">Better Together</h2>
+    <a href="#" class="section-link">See all sets →</a>
+  </div>
+  <div class="bundle-grid">
+
+    <div class="bundle-card">
+      <div class="bundle-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/Artboard_1.png" alt="The Fresh Starter Set"
+             onerror="this.style.display='none';this.parentElement.style.background='#f0ede3'" />
+      </div>
+      <div class="bundle-info">
+        <div class="bundle-label">⭐ 721 Reviews</div>
+        <div class="bundle-name">The Fresh Starter Set</div>
+        <div class="bundle-desc">Travel-sized trio to try the full routine. The perfect intro to Sincerely Yours.</div>
+        <div class="bundle-price">
+          <span class="price-now">$44</span>
+          <span class="price-was">$72</span>
+          <span class="save-badge">Save $28</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bundle-card">
+      <div class="bundle-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/Fresh_Starter_Set_-_Hero_-_4x5_b3faea0b-eae2-454d-9ca3-70b05a70e111.jpg" alt="The Essentials Set"
+             onerror="this.style.display='none';this.parentElement.style.background='#f0ede3'" />
+      </div>
+      <div class="bundle-info">
+        <div class="bundle-label">⭐ 496 Reviews</div>
+        <div class="bundle-name">The Essentials</div>
+        <div class="bundle-desc">The all-in-one routine — everything you need, nothing you don't.</div>
+        <div class="bundle-price">
+          <span class="price-now">$85</span>
+          <span class="price-was">$100</span>
+          <span class="save-badge">Save $15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bundle-card">
+      <div class="bundle-img-wrap">
+        <img src="https://sincerely-yours.com/cdn/shop/files/SY_Website_PDP_Sugarcoat_Bundle_Final_4x5_bff2d2ea-910d-41f0-9dbb-88bae8aa4e7b.jpg" alt="The Sweet Tooth Set"
+             onerror="this.style.display='none';this.parentElement.style.background='#f0ede3'" />
+      </div>
+      <div class="bundle-info">
+        <div class="bundle-label">⭐ 18 Reviews</div>
+        <div class="bundle-name">The Sweet Tooth Set</div>
+        <div class="bundle-desc">Hydrating lip balm duo — glossy, nourishing, and impossible to put down.</div>
+        <div class="bundle-price">
+          <span class="price-now">$28</span>
+          <span class="price-was">$32</span>
+          <span class="save-badge">Save $4</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Why Us ══ -->
+<section class="why-us">
+  <h2 class="section-title" style="max-width:520px;">Why Sincerely Yours?</h2>
+  <div class="why-grid">
+    <div>
+      <div class="why-icon">🧪</div>
+      <div class="why-title">Derm-Developed</div>
+      <p class="why-text">Every formula is built from scratch with board-certified dermatologists who specialize in developing and sensitive skin. Not just approved — co-created.</p>
+    </div>
+    <div>
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">Barrier-First</div>
+      <p class="why-text">Young skin needs protection, not aggression. Every product is designed to support your skin barrier rather than strip it — gentle by design, effective by science.</p>
+    </div>
+    <div>
+      <div class="why-icon">✨</div>
+      <div class="why-title">Actually Clean</div>
+      <p class="why-text">No SLS, no parabens, no retinols, no phthalates. Nothing your skin doesn't need. Every ingredient earns its place — we're not just checking a box.</p>
+    </div>
+    <div>
+      <div class="why-icon">💛</div>
+      <div class="why-title">1% for Girls Inc.</div>
+      <p class="why-text">Every purchase gives back. 1% of all sales goes to Girls Inc., funding programs that empower the next generation of young women to thrive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Ingredients ══ -->
+<section class="ingredients">
+  <div class="ingredients-inner">
+    <h2 class="ingredients-title">We'll never<br>use this stuff.</h2>
+    <p class="ingredients-text">We read every label so you don't have to. Here's what you'll never find in a Sincerely Yours formula — and why it matters for developing skin.</p>
+    <div class="never-list">
+      <span class="never-tag">No SLS / SLES</span>
+      <span class="never-tag">No Retinols</span>
+      <span class="never-tag">No Parabens</span>
+      <span class="never-tag">No BHT</span>
+      <span class="never-tag">No PEGs</span>
+      <span class="never-tag">No PPG</span>
+      <span class="never-tag">No Formaldehyde</span>
+      <span class="never-tag">No Phthalates</span>
+      <span class="never-tag">No Mineral Oil</span>
+      <span class="never-tag">No Petrolatum</span>
+      <span class="never-tag">No EDTA</span>
+      <span class="never-tag">No Microbeads</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Reviews ══ -->
+<section class="reviews">
+  <div class="section-header">
+    <h2 class="section-title">What they're saying</h2>
+    <div style="font-size:13px;color:#aaa;font-family:'DM Sans',sans-serif;">1,200+ five-star reviews</div>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I've struggled with sensitive skin my whole life and every product I tried made it worse. Sincerely Yours is the first brand that actually gets it — my skin has never looked or felt this calm."</p>
+      <div class="review-author">Madison T.</div>
+      <div class="review-product">Verified buyer · So Soft</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Fresh Starter Set was my intro and now I'm completely obsessed. My dermatologist even commented on how much my skin improved in just a month. The ingredients list makes total sense."</p>
+      <div class="review-author">Jenna R.</div>
+      <div class="review-product">Verified buyer · Fresh Starter Set</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Hit Refresh is my holy grail. I use it morning and night and my skin looks genuinely better. Light, fast-absorbing, and never irritates my acne-prone skin. I keep buying backups."</p>
+      <div class="review-author">Kayla M.</div>
+      <div class="review-product">Verified buyer · Hit Refresh</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Founding Story ══ -->
+<section class="story">
+  <div>
+    <div class="story-eyebrow">Our Story</div>
+    <h2 class="story-headline">Made for us,<br>by us.</h2>
+    <p class="story-body">Sincerely Yours was co-founded by Salish Matter — someone who grew up in front of a camera and learned firsthand that the skincare world wasn't designed with young skin in mind.</p>
+    <p class="story-body">Every product was built around a single question: what would actually work for developing, sensitive skin, without the harsh ingredients packed into most adult formulas? The answer is what you see here.</p>
+    <p class="story-body">Derm-developed. Actually clean. Barrier-friendly. And made by someone who's been in your shoes — or your skin.</p>
+    <a href="#" class="btn-outline" style="margin-top:32px;display:inline-block;">Read our story →</a>
+  </div>
+  <div class="story-img">
+    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=85&fit=crop&crop=face,top"
+         alt="Sincerely Yours founders" />
+  </div>
+</section>
+
+<!-- ══ Newsletter ══ -->
+<section class="newsletter">
+  <h2 class="newsletter-title">Stay in the loop.</h2>
+  <p class="newsletter-sub">New launches, skin tips, and early access — delivered straight to your inbox. No spam, ever.</p>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input class="newsletter-input" type="email" placeholder="your@email.com" aria-label="Email address" />
+    <button class="btn-dark" type="submit" style="padding:14px 28px;margin:0;">Subscribe</button>
+  </form>
+</section>
+
+<!-- ══ Footer ══ -->
+<footer>
+  <div class="footer-wm">
+    <img src="https://sincerely-yours.com/cdn/shop/files/Logo_yellow.png?v=1754574821&width=600" alt="Sincerely Yours" />
+  </div>
+
+  <div class="footer-top">
+    <div class="footer-brand">
+      <p>Skincare essentials for the next generation. Derm-developed, barrier-friendly, and made for developing skin.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-link" style="margin:0;">Instagram</a>
+        <a href="#" class="footer-link" style="margin:0;">TikTok</a>
+        <a href="#" class="footer-link" style="margin:0;">YouTube</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <a href="#" class="footer-link">All Products</a>
+      <a href="#" class="footer-link">Sets & Bundles</a>
+      <a href="#" class="footer-link">Kindly Clean</a>
+      <a href="#" class="footer-link">Hit Refresh</a>
+      <a href="#" class="footer-link">So Soft</a>
+      <a href="#" class="footer-link">Sunny Side Up</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Learn</div>
+      <a href="#" class="footer-link">Our Story</a>
+      <a href="#" class="footer-link">Ingredients</a>
+      <a href="#" class="footer-link">Girls Inc.</a>
+      <a href="#" class="footer-link">Journal</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Help</div>
+      <a href="#" class="footer-link">FAQ</a>
+      <a href="#" class="footer-link">Shipping & Returns</a>
+      <a href="#" class="footer-link">Contact Us</a>
+      <a href="#" class="footer-link">Gift Cards</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Sincerely Yours. All rights reserved.</span>
+    <div>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
